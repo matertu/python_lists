@@ -1,19 +1,16 @@
 import sys
 
-
 def main() -> None:
+    argc = len(sys.argv)
     print("=== Command Quest ===")
     print(f"Program name: {sys.argv[0]}")
-    args: list[str] = sys.argv[1:]
-    if len(args) == 0:
+    if argc < 2:
         print("No arguments provided!")
     else:
-        print(f"Arguments received: {len(args)}")
-        idx: int = 1
-        for arg in args:
-            print(f"Argument {idx}: {arg}")
-            idx += 1
-    print(f"Total arguments: {len(sys.argv)}")
+        print(f"Arguments received: {argc - 1}")
+        for i in range(1, argc):
+            print(f"Argument {i}: {sys.argv[i]}")
+    print(f"Total arguments: {argc}")
 
 
 if __name__ == "__main__":

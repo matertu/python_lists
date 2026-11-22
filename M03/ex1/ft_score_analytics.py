@@ -1,36 +1,33 @@
 import sys
 
 
+def ft_score_analytics(score: list[int]) -> None:
+    try:
+        average = sum(score) / len(score)
+        print(f"Scores processed: {score}\n")
+        print(f"Total players: {len(score)}")
+        print(f"Total score: {sum(score)}")
+        print(f"Average score: {average}")
+        print(f"High score: {max(score)}")
+        print(f"Low score: {min(score)}")
+        print(f"Score range: {max(score) - min(score)}")
+    except (ValueError, TypeError, ZeroDivisionError):
+        print(
+            "\nNo scores provided. Usage: "
+            "python3 ft_score_analytics.py <score1> <score2> ..."
+        )
+
+
 def main() -> None:
     print("=== Player Score Analytics ===")
     scores: list[int] = []
-    for arg in sys.argv[1:]:
+    for item in sys.argv[1:]:
         try:
-            scores.append(int(arg))
+            scores += [int(item)]
         except ValueError:
-            print(f"Invalid parameter: '{arg}'")
-
-    if len(scores) == 0:
-        print(
-            "No scores provided. Usage: "
-            "python3 ft_score_analytics.py <score1> <score2> ..."
-        )
-        return
-
-    total_players: int = len(scores)
-    total_score: int = sum(scores)
-    avg_score: float = total_score / total_players
-    high_score: int = max(scores)
-    low_score: int = min(scores)
-    score_range: int = high_score - low_score
-
-    print(f"Scores processed: {scores}")
-    print(f"Total players: {total_players}")
-    print(f"Total score: {total_score}")
-    print(f"Average score: {avg_score}")
-    print(f"High score: {high_score}")
-    print(f"Low score: {low_score}")
-    print(f"Score range: {score_range}")
+            print(f"Invalid parameter: '{item}'")
+    print()
+    ft_score_analytics(scores)
 
 
 if __name__ == "__main__":
