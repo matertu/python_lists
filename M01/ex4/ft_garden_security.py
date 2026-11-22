@@ -52,12 +52,10 @@ def main() -> None:
     rose.show()
     print()
 
-    """change with valid values"""
     rose.set_height(25)
     rose.set_age(30)
     print()
 
-    """change with invalid values (negative)"""
     rose.set_height(-1)
     rose.set_age(-1)
 
