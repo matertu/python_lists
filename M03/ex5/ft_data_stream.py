@@ -1,5 +1,4 @@
 import random
-import typing
 
 
 PLAYERS: list[str] = ["alice", "bob", "charlie", "dylan"]
@@ -16,16 +15,14 @@ ACTIONS: list[str] = [
 ]
 
 
-def gen_event() -> typing.Generator[tuple[str, str], None, None]:
+def gen_event():
     while True:
         player: str = random.choice(PLAYERS)
         action: str = random.choice(ACTIONS)
         yield (player, action)
 
 
-def consume_event(
-    events: list[tuple[str, str]],
-) -> typing.Generator[tuple[str, str], None, None]:
+def consume_event(events: list[tuple[str, str]]):
     while len(events) > 0:
         idx: int = random.randint(0, len(events) - 1)
         event: tuple[str, str] = events.pop(idx)
@@ -34,7 +31,7 @@ def consume_event(
 
 def main() -> None:
     print("=== Game Data Stream Processor ===")
-    stream: typing.Generator[tuple[str, str], None, None] = gen_event()
+    stream: tuple[str, str] = gen_event()
     for i in range(1000):
         player, action = next(stream)
         print(f"Event {i}: Player {player} did action {action}")
@@ -44,7 +41,7 @@ def main() -> None:
         event_list.append(next(stream))
     print(f"Built list of 10 events: {event_list}")
 
-    consume_ev: typing.Generator[tuple[str, str], None, None] = (
+    consume_ev: tuple[str, str] = (
         consume_event(event_list)
     )
     for event in consume_ev:
