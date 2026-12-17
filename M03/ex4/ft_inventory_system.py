@@ -6,13 +6,12 @@ def main() -> None:
     inventory: dict[str, int] = {}
 
     for arg in sys.argv[1:]:
-        parts: list[str] = arg.split(":")
-        if len(parts) != 2 or parts[0] == "" or parts[1] == "":
+        item_name: str
+        qty_str: str
+        item_name, qty_str = arg.split(":")
+        if not qty_str or not item_name:
             print(f"Error - invalid parameter '{arg}'")
             continue
-
-        item_name: str = parts[0]
-        qty_str: str = parts[1]
 
         if item_name in inventory.keys():
             print(f"Redundant item '{item_name}' - discarding")

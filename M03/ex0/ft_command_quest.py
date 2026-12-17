@@ -4,7 +4,7 @@ def main() -> None:
     argc = len(sys.argv)
     print("=== Command Quest ===")
     print(f"Program name: {sys.argv[0]}")
-    if argc < 2:
+    if argc == 1:
         print("No arguments provided!")
     else:
         print(f"Arguments received: {argc - 1}")

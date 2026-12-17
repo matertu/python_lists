@@ -20,15 +20,13 @@ def get_player_pos() -> tuple[float, float, float]:
         except ValueError:
             print("Invalid syntax")
             continue
-        val = ""
         try:
-            coordinates: list[float] = []
-            for part in (x, y, z):
-                value = part.strip()
-                coordinates += [float(value)]
-            return (coordinates)
+            x_val = float(x.strip())
+            y_val = float(y.strip())
+            z_val = float(z.strip())
+            return (x_val, y_val, z_val)
         except ValueError as e:
-            print(f"Error on parameter '{val}': {e}")
+            print(f"Error on parameter: {e}")
 
 
 def main() -> None:
